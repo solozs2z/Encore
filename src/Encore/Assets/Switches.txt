@@ -1,0 +1,467 @@
+# Privacy
+devicename | No PC name in diagnostic data | Microsoft no longer gets the name of your PC | M:{win}\DataCollection\AllowDeviceNameInTelemetry=0
+logs | No extra logs to Microsoft | Windows stops sending detailed logs when something goes wrong | M:{win}\DataCollection\LimitDiagnosticLogCollection=1
+dumps | Smaller crash files to Microsoft | Only small crash files may be sent, without the contents of your memory | M:{win}\DataCollection\LimitDumpCollection=1
+onesettings | No remote settings from Microsoft | Windows stops asking Microsoft which data to collect | M:{win}\DataCollection\DisableOneSettingsDownloads=1
+feedbackask | No feedback questions for everyone | Turns the questions off for all accounts | M:{win}\DataCollection\DoNotShowFeedbackNotifications=1
+telemetrynote | No messages about diagnostic data | Windows stops telling you that these settings changed | M:{win}\DataCollection\DisableTelemetryOptInChangeNotification=1
+aitelemetry | No app usage data | Windows stops recording how you use your programs | M:{win}\AppCompat\AITEnable=0 | low
+steps | No Steps Recorder | The old tool that records what you click can't run | M:{win}\AppCompat\DisableUAR=1
+compatibility | No compatibility pop-ups | Windows stops asking if an old program worked right. Old programs still run. | M:{win}\AppCompat\DisablePCA=1 | low
+installtrace | No record of app installs | Windows stops tracing what installers do | M:{win}\AppCompat\DisableInstallTracing=1
+apisampling | No record of what apps call | Windows stops sampling the functions your apps use | M:{win}\AppCompat\DisableAPISampling=1 | low
+appfootprint | No record of app footprints | Windows stops noting what your apps read and write | M:{win}\AppCompat\DisableApplicationFootprint=1 | low
+appbackup | No app list in your cloud backup | Windows stops scanning your programs for a backup | M:{win}\AppCompat\DisableWin32AppBackup=1
+adidall | No advertising ID for everyone | Turns the ID off for all accounts | M:{win}\AdvertisingInfo\DisabledByGroupPolicy=1
+locationall | No location on this PC | No app or website can find out where you are. Automatic time zone stops too. | M:{win}\LocationAndSensors\DisableLocation=1 | restart
+locationwindows | No Windows location service | Stops Windows itself from working out where you are | M:{win}\LocationAndSensors\DisableWindowsLocationProvider=1 | restart
+locationscripts | Scripts can't read your location | Small programs can no longer ask where you are | M:{win}\LocationAndSensors\DisableLocationScripting=1
+sensorsall | No motion sensors | Turns off tilt and light sensors. A tablet no longer turns its screen. | M:{win}\LocationAndSensors\DisableSensors=1 | unsafe restart
+findmydevice | No Find my device | Your PC stops telling Microsoft where it is. You can't find it on a map if it gets lost. | M:{ms}\FindMyDevice\AllowFindMyDevice=0 | unsafe
+messagesync | No text messages in the cloud | Windows stops copying text messages to your account | M:{win}\Messaging\AllowMessageSync=0
+cloudclipboard | No clipboard in the cloud | What you copy stays on this PC. Clipboard history still works. | M:{win}\System\AllowCrossDeviceClipboard=0
+crossdevice | No link with other devices | Phones and other PCs can't connect through your Microsoft account. Phone Link stops working. | M:{win}\System\EnableCdp=0 | unsafe restart
+settingsync | No settings sync | Your settings no longer travel between your PCs | M:{win}\SettingSync\DisableSettingSync=2;M:{win}\SettingSync\DisableSettingSyncUserOverride=1 | restart
+speechmodel | No speech downloads | Windows stops updating voice models you may never use | M:{ms}\Speech\AllowSpeechModelUpdate=0
+inputlearning | No learning from what you type and say | Turns off the training of handwriting and speech for all accounts | M:{ms}\InputPersonalization\AllowInputPersonalization=0
+consumer | No sponsored apps for new accounts | Windows stops adding apps like Candy Crush by itself | M:{win}\CloudContent\DisableWindowsConsumerFeatures=1 | low
+softlanding | No Windows tips for everyone | Turns the pop-ups off for all accounts | M:{win}\CloudContent\DisableSoftLanding=1
+cloudcontent | No content picked by Microsoft | Windows stops downloading taskbar and Start layouts from the internet | M:{win}\CloudContent\DisableCloudOptimizedContent=1
+accountcontent | No offers for your Microsoft account | Hides offers that depend on your account | M:{win}\CloudContent\DisableConsumerAccountStateContent=1
+spotlight | No Windows Spotlight | No pictures, facts and offers from Microsoft anywhere in Windows | U:{win}\CloudContent\DisableWindowsSpotlightFeatures=1 | signout low
+tailoredall | No tips from your diagnostic data | A second switch that keeps your data out of offers | U:{win}\CloudContent\DisableTailoredExperiencesWithDiagnosticData=1
+thirdparty | No tips from other companies | Spotlight no longer shows offers from partners | U:{win}\CloudContent\DisableThirdPartySuggestions=1
+spotlightcenter | No offers in the notification center | Keeps Spotlight out of your notifications | U:{win}\CloudContent\DisableWindowsSpotlightOnActionCenter=1
+spotlightsettings | No offers in Settings | Keeps Spotlight out of the Settings app | U:{win}\CloudContent\DisableWindowsSpotlightOnSettings=1
+spotlightwelcome | No page about new features | Keeps Spotlight from opening after an update | U:{win}\CloudContent\DisableWindowsSpotlightWindowsWelcomeExperience=1
+spotlightdesktop | No Spotlight pictures on the desktop | Removes the picture collection and its icon | U:{win}\CloudContent\DisableSpotlightCollectionOnDesktop=1
+clicktodo | No Click to Do | Windows no longer reads your screen to offer actions | M:{win}\WindowsAI\DisableClickToDo=1 | restart
+settingsagent | No AI in Settings | Settings no longer uses an AI model for its search | M:{win}\WindowsAI\DisableSettingsAgent=1 | restart
+paintcocreator | No Cocreator in Paint | Hides the AI drawing tool | M:{now}\Policies\Paint\DisableCocreator=1
+paintfill | No generative fill in Paint | Hides the AI fill tool | M:{now}\Policies\Paint\DisableGenerativeFill=1
+paintcreator | No Image Creator in Paint | Hides the AI picture maker | M:{now}\Policies\Paint\DisableImageCreator=1
+notepadai | No AI in Notepad | Hides the writing tools and the sign-in | M:SOFTWARE\Policies\WindowsNotepad\DisableAIFeatures=1
+ceip | No usage program | Leaves Microsoft's old program that collects how you use Windows | M:{ms}\SQMClient\Windows\CEIPEnable=0
+messengerceip | No usage program for Messenger | The same for an old Windows part | M:{ms}\Messenger\Client\CEIP=2
+helpfeedback | No ratings for help pages | Windows help stops asking for ratings | U:{ms}\Assistance\Client\1.0\NoExplicitFeedback=1
+helpimplicit | No help improvement program | Windows stops recording how you use help | U:{ms}\Assistance\Client\1.0\NoImplicitFeedback=1
+reportdata | No extra data in crash reports | Windows never adds more data to a report without you | M:{win}\Windows Error Reporting\DontSendAdditionalData=1
+reportlog | No crash report entries | Windows stops writing reports into its event log | M:{win}\Windows Error Reporting\LoggingDisabled=1
+reportdumps | No system crash files to Microsoft | Files about blue screens stay on your PC | M:{win}\Windows Error Reporting\AutoApproveOSDumps=0
+pushinstall | No app installs from afar | Apps can't be sent to this PC from a website | M:{ms}\PushToInstall\DisablePushToInstall=1
+lockcamera | No camera on the lock screen | Nobody can open your camera while the PC is locked | M:{win}\Personalization\NoLockScreenCamera=1
+lockslideshow | No slideshow on the lock screen | Your pictures don't show while the PC is locked | M:{win}\Personalization\NoLockScreenSlideshow=1
+accountdetails | No email on the sign-in screen | Your email address stays hidden | M:{win}\System\BlockUserFromShowingAccountDetailsOnSignin=1
+locknotices | No app messages on the lock screen | Turns them off for all accounts | M:{win}\System\DisableLockScreenAppNotifications=1
+privacypages | No privacy questions after big updates | Skips the pages that ask you to share more | M:{win}\OOBE\DisablePrivacyExperience=1
+voicewake | Apps can't listen for a wake word | No app waits for you to say something. Saves a little power. | U:Software\Microsoft\Speech_OneCore\Settings\VoiceActivation\UserPreferenceForAllApps\AgentActivationEnabled=0 | low
+voicelock | No wake word on the lock screen | No app listens while the PC is locked | U:Software\Microsoft\Speech_OneCore\Settings\VoiceActivation\UserPreferenceForAllApps\AgentActivationOnLockScreenEnabled=0
+typinginsights | No typing statistics | Windows stops counting words it completed for you | U:Software\Microsoft\Input\Settings\InsightsEnabled=0
+nearshare | No nearby sharing | Other PCs can't find or send files to yours | U:{now}\CDP\NearShareChannelUserAuthzPolicy=0;U:{now}\CDP\CdpSessionUserAuthzPolicy=0
+shareacross | No apps shared between devices | Apps on your other devices can't open things here | U:{now}\CDP\RomeSdkChannelUserAuthzPolicy=0
+resume | No Resume from your phone | The taskbar no longer offers to go on with what your phone was doing | U:{now}\CrossDeviceResume\Configuration\IsResumeAllowed=0
+resumedrive | No Resume from OneDrive | The taskbar no longer offers files you opened on your phone | U:{now}\CrossDeviceResume\Configuration\IsOneDriveResumeAllowed=0
+recentclear | Forget recent files at sign-out | Windows clears its list of files you opened | U:{rules}\Explorer\ClearRecentDocsOnExit=1
+recentnone | Never remember recent files | Windows keeps no list at all. Jump lists stay empty. | U:{rules}\Explorer\NoRecentDocsHistory=1 | signout
+recentcloud | No files from Microsoft 365 in lists | Recent files only come from this PC | M:{win}\Explorer\DisableGraphRecentItems=1 | explorer
+office-log | No Office usage logs | Word and Excel stop logging how you use them | U:{ms}\office\16.0\osm\enablelogging=0;U:{ms}\office\16.0\osm\enableupload=0 | user=Software\Microsoft\Office\16.0
+office-data | Least diagnostic data from Office | Word and Excel send as little as they can | U:{ms}\office\common\clienttelemetry\sendtelemetry=3 | user=Software\Microsoft\Office\16.0
+office-content | Office doesn't analyze what you write | Features that send your text to Microsoft stop, like Editor suggestions | U:{ms}\office\16.0\common\privacy\usercontentdisabled=2 | user=Software\Microsoft\Office\16.0
+dotnet | No .NET usage data | For programmers. The dotnet command stops sending statistics. | U:Environment\DOTNET_CLI_TELEMETRY_OPTOUT="1" | signout
+powershell | No PowerShell usage data | For programmers. PowerShell 7 stops sending statistics. | U:Environment\POWERSHELL_TELEMETRY_OPTOUT="1" | signout
+visualstudio | No Visual Studio usage data | For programmers. Visual Studio stops sending statistics. | U:Software\Microsoft\VisualStudio\Telemetry\TurnOffSwitch=1 | user=Software\Microsoft\VisualStudio
+mediaplayer | No media player usage data | The old Windows Media Player stops sending statistics | U:Software\Microsoft\MediaPlayer\Preferences\UsageTracking=0 | user=Software\Microsoft\MediaPlayer\Preferences
+
+# App permissions
+deny-activity | Apps can't read your activity history | For apps from the Microsoft Store | U:{consent}\activity\Value="Deny"
+deny-bluetooth | Apps can't use Bluetooth devices | Turn it back on if a headset or watch app stops working | U:{consent}\bluetooth\Value="Deny"
+deny-sync | Apps can't sync with nearby devices | For apps that talk to devices without pairing | U:{consent}\bluetoothSync\Value="Deny"
+deny-files | Store apps can't read all your files | They can still open files you pick | U:{consent}\broadFileSystemAccess\Value="Deny"
+deny-mobile | Apps can't use mobile data | Only for PCs with a SIM card | U:{consent}\cellularData\Value="Deny"
+deny-documents | Store apps can't read your documents | They can still open files you pick | U:{consent}\documentsLibrary\Value="Deny"
+deny-gaze | Apps can't follow your eyes | For screens with an eye tracker | U:{consent}\gazeInput\Value="Deny"
+deny-capture | Store apps can't capture your screen by themselves | They have to ask each time. OBS and Discord aren't affected. | U:{consent}\graphicsCaptureProgrammatic\Value="Deny"
+deny-border | Screen captures always show a border | Store apps can't hide that they record | U:{consent}\graphicsCaptureWithoutBorder\Value="Deny"
+deny-music | Store apps can't read your music folder | Turn it back on if you use Media Player | U:{consent}\musicLibrary\Value="Deny"
+deny-pictures | Store apps can't read your pictures | Turn it back on if you use the Photos app | U:{consent}\picturesLibrary\Value="Deny"
+deny-videos | Store apps can't read your videos | Turn it back on if you use Media Player | U:{consent}\videosLibrary\Value="Deny"
+deny-sensors | Apps can't use special sensors | For sensors that some laptops have | U:{consent}\sensors.custom\Value="Deny"
+deny-serial | Apps can't use serial ports | Only for circuit boards and old devices | U:{consent}\serialCommunication\Value="Deny"
+deny-ai | Apps can't use the AI models in Windows | For PCs with an AI chip | U:{consent}\systemAIModels\Value="Deny"
+deny-usb | Store apps can't use USB devices directly | Turn it back on if an app for a device stops working | U:{consent}\usb\Value="Deny"
+deny-wifi | Apps can't read Wi-Fi data | Nearby networks can reveal where you are | U:{consent}\wifiData\Value="Deny"
+deny-wifidirect | Apps can't use Wi-Fi Direct | For apps that connect straight to another device | U:{consent}\wiFiDirect\Value="Deny"
+deny-passkeylist | Apps can't list your passkeys | Signing in with a passkey still works | U:{consent}\passkeysEnumeration\Value="Deny"
+deny-hid | Store apps can't use game devices directly | Can stop apps for mice and controllers | U:{consent}\humanInterfaceDevice\Value="Deny" | unsafe
+deny-camera | No app can use your camera | Video calls stop working until you turn it back on | U:{consent}\webcam\Value="Deny" | unsafe
+deny-microphone | No app can use your microphone | Voice chat stops working in every app and game until you turn it back on | U:{consent}\microphone\Value="Deny" | unsafe
+
+# Taskbar and Start | explorer
+combine | Taskbar buttons with names | Shows a labeled button for each window | U:{adv}\TaskbarGlomLevel=2
+combineother | Buttons with names on other screens | The same for the taskbar on your other screens | U:{adv}\MMTaskbarGlomLevel=2
+owntaskbar | Each screen shows its own windows | A button only shows on the screen where its window is open | U:{adv}\MMTaskbarMode=2
+corner | No hidden button in the corner | Clicking the far corner no longer minimizes everything | U:{adv}\TaskbarSd=0
+bell | No bell next to the clock | Windows+N still opens your notifications | U:{adv}\ShowNotificationIcon=0
+lastwindow | A click opens the last window | Clicking an app with many windows goes straight to the one you used last | U:{adv}\LastActiveClick=1
+snapgroups | No window groups on the taskbar | Pointing at a button no longer shows groups of snapped windows | U:{adv}\EnableTaskGroups=0
+websites | No websites in Start | Start stops suggesting sites from your history | U:{adv}\Start_RecoPersonalizedSites=0
+frequent | No most used apps in Start | Hides the list of apps you open most | U:{now}\Start\ShowFrequentList=0
+newapps | No recently added apps in Start | Hides the list of new apps | U:{now}\Start\ShowRecentList=0
+applist | All apps as a list | Start shows your apps from A to Z | U:{now}\Start\AllAppsViewMode=2
+accountnotes | No account reminders in Settings | Hides messages about your Microsoft account | U:{now}\SystemSettings\AccountNotifications\EnableAccountNotifications=0
+phonepanel | No phone panel in Start | Hides your phone next to Start | U:{now}\Start\Companions\Microsoft.YourPhone_8wekyb3d8bbwe\IsEnabled=0
+suggestions | No suggestions while you search | The search box stops guessing | U:{win}\Explorer\DisableSearchBoxSuggestions=1
+recentapps | No new apps at the top of Start | Turns the list off for good | M:{win}\Explorer\HideRecentlyAddedApps=1
+nopinstore | No Store on the taskbar | Removes the Store icon from the taskbar | U:{win}\Explorer\NoPinningStoreToTaskbar=1
+nostartmenus | No right-click menu in Start | Nobody can uninstall or unpin apps there by accident | U:{win}\Explorer\DisableContextMenusInStart=1
+personalsites | No sites in Recommended | Hides websites for all accounts | M:{win}\Explorer\HideRecommendedPersonalizedSites=1
+recommended | No Recommended part in Start | More room for your pins. Some Windows versions only hide it for schools. | M:{win}\Explorer\HideRecommendedSection=1
+meetnow | No Meet Now icon | Hides the old Skype button next to the clock | U:{rules}\Explorer\HideSCAMeetNow=1
+centeroff | No notification center | Clicking the clock no longer opens notifications or the calendar | U:{win}\Explorer\DisableNotificationCenter=1 | unsafe
+trayads | No icon pushed into view | New apps can't put their icon next to the clock by themselves | U:{win}\Explorer\NoSystraySystemPromotion=1
+balloonads | No feature ads on the taskbar | Hides messages that show off Windows features | U:{win}\Explorer\NoBalloonFeatureAdvertisements=1
+newappalert | No message for new default apps | Windows stops saying that a new app can open a file | M:{win}\Explorer\NoNewAppAlert=1
+storeopen | No Store offer for unknown files | The Open with window no longer sends you to the Store | M:{win}\Explorer\NoUseStoreOpenWith=1
+
+# File Explorer | explorer
+statusbar | No status bar | A little more room for your files | U:{adv}\ShowStatusBar=0
+overlay | No small icons on previews | Previews show without the app's icon in the corner | U:{adv}\ShowTypeOverlay=0
+conflicts | Ask before merging folders | Windows warns you when two folders have the same name | U:{adv}\HideMergeConflicts=0
+emptydrives | Show empty card readers | Shows drives that have nothing in them | U:{adv}\HideDrivesWithNoMedia=0
+reopen | Open your folders again | Folders you had open come back after you sign in | U:{adv}\PersistBrowsers=1
+sharewizard | No sharing assistant | Opens the full sharing window right away | U:{adv}\SharingWizardOn=0
+colorfiles | Colors for compressed files | Compressed files get blue names and encrypted ones green | U:{adv}\ShowEncryptCompressedColor=1
+allfolders | All folders on the left | Shows This PC, Control Panel and the Recycle Bin in the list | U:{adv}\NavPaneShowAllFolders=1
+systemfiles | Show protected system files | Only for people who know them. Deleting one can break Windows. | U:{adv}\ShowSuperHidden=1 | unsafe
+selection | No see-through selection box | Dragging a box over files draws only a line | U:{adv}\ListviewAlphaSelect=0
+iconshadow | No shadow under icon names | Desktop names are drawn more simply | U:{adv}\ListviewShadow=0
+rawnames | File names as they are | Windows no longer changes capital letters in names | U:{adv}\DontPrettyPath=1
+autocomplete | The address bar finishes paths | Type the start of a folder and Windows adds the rest | U:{now}\Explorer\AutoComplete\Append Completion="yes"
+shortcutname | New shortcuts keep a clean name | No more "- Shortcut" at the end | U:{now}\Explorer\NamingTemplates\ShortcutNameTemplate='"%s.lnk"'
+netthumbs | No hidden preview files on network drives | Stops Windows from leaving thumbs.db files | U:{win}\Explorer\DisableThumbsDBOnNetworkFolders=1
+prelaunch | File Explorer isn't loaded ahead | Frees the memory Windows uses to open folders faster | M:{win}\Explorer\DisableFileExplorerPrelaunch=1 | low
+gallery | No Gallery on the left | Hides the picture view | U:Software\Classes\CLSID\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}\System.IsPinnedToNameSpaceTree=0
+home | No Home on the left | Hides Home from the list | U:Software\Classes\CLSID\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}\System.IsPinnedToNameSpaceTree=0
+networkpane | No Network on the left | Hides other PCs. You can still type their name. | U:Software\Classes\CLSID\{F02C1A0D-BE21-4350-88B0-7367FC96EF3C}\System.IsPinnedToNameSpaceTree=0
+libraries | Libraries on the left | Brings back the old libraries | U:Software\Classes\CLSID\{031E4825-7B94-4dc3-B131-E946B44C8DD5}\System.IsPinnedToNameSpaceTree=1
+onedrivepane | No OneDrive on the left | Only hides it. Your files stay where they are. | U:Software\Classes\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}\System.IsPinnedToNameSpaceTree=0 | class={018D5C66-4533-4307-9B53-224DE2ED1FE6}
+thispcdesktop | This PC on the desktop | Puts your drives one double-click away | U:{now}\Explorer\HideDesktopIcons\NewStartPanel\{20D04FE0-3AEA-1069-A2D8-08002B30309D}=0
+userdesktop | Your folder on the desktop | Puts your documents and downloads on the desktop | U:{now}\Explorer\HideDesktopIcons\NewStartPanel\{59031a47-3f72-44a7-89c5-5595fe6b30ee}=0
+controldesktop | Control Panel on the desktop | Handy for the older settings | U:{now}\Explorer\HideDesktopIcons\NewStartPanel\{5399E694-6CE5-4D6C-8FCE-1D8870FDCBA0}=0
+bindesktop | No Recycle Bin on the desktop | Deleted files still go there | U:{now}\Explorer\HideDesktopIcons\NewStartPanel\{645FF040-5081-101B-9F08-00AA002F954E}=1
+learnicon | No "Learn about this picture" icon | Removes the Spotlight icon from the desktop | U:{now}\Explorer\HideDesktopIcons\NewStartPanel\{2cc5ca98-6485-489a-920e-b3e88a6ccce3}=1
+noautoplay | Nothing opens when you plug in a drive | Windows no longer asks what to do | U:{now}\Explorer\AutoplayHandlers\DisableAutoplay=1
+autoplayphones | No AutoPlay for phones and cameras | The same for devices without a drive letter. Also safer. | M:{win}\Explorer\NoAutoplayfornonVolume=1
+autorun | Programs on USB sticks can't start themselves | An old trick of viruses. This turns it off for every drive. | M:{rules}\Explorer\NoDriveTypeAutoRun=255
+onlinetips | No online tips in Settings | Settings opens without loading videos and tips | M:{rules}\Explorer\AllowOnlineTips=0
+weblookup | No web search for unknown files | Windows no longer looks up a file type on the internet | M:{rules}\Explorer\NoInternetOpenWith=1
+
+# Right-click menu | explorer
+menu-cast | No Cast to device | One entry less when you right-click a video | U:{now}\Shell Extensions\Blocked\{7AD84985-87B4-4a16-BE58-8B72A5B390F7}="" | class={7AD84985-87B4-4a16-BE58-8B72A5B390F7}
+menu-terminal | No Open in Terminal | Hides Terminal when you right-click a folder | U:{now}\Shell Extensions\Blocked\{9F156763-7844-4DC4-B2B1-901F640F5155}="" | class={9F156763-7844-4DC4-B2B1-901F640F5155}
+menu-share | No Share | Hides the Windows share window | U:{now}\Shell Extensions\Blocked\{E2BF9676-5F8F-435C-97EB-11607A5BEDF7}="" | class={E2BF9676-5F8F-435C-97EB-11607A5BEDF7}
+menu-access | No Give access to | Hides sharing with other people on your network | U:{now}\Shell Extensions\Blocked\{f81e9010-6ea4-11ce-a7ff-00aa003ca9f6}="" | class={f81e9010-6ea4-11ce-a7ff-00aa003ca9f6}
+menu-previous | No Restore previous versions | Hides an entry you only need with File History | U:{now}\Shell Extensions\Blocked\{596AB062-B4D2-4215-9F74-E9109B0A8153}="" | class={596AB062-B4D2-4215-9F74-E9109B0A8153}
+menu-troubleshoot | No Troubleshoot compatibility | Hides the helper for old programs | U:{now}\Shell Extensions\Blocked\{1d27f844-3a1f-4410-85ac-14651078412d}="" | class={1d27f844-3a1f-4410-85ac-14651078412d}
+menu-pinstart | No Pin to Start | Hides it when you right-click a program | U:{now}\Shell Extensions\Blocked\{470C0EBD-5D73-4d58-9CED-E91E22E23282}="" | class={470C0EBD-5D73-4d58-9CED-E91E22E23282}
+menu-pintaskbar | No Pin to taskbar | You can still pin apps while they are open | U:{now}\Shell Extensions\Blocked\{90AA3A4E-1CBA-4233-B8BB-535773D48449}="" | class={90AA3A4E-1CBA-4233-B8BB-535773D48449}
+menu-library | No Include in library | Hides an entry for the old libraries | U:{now}\Shell Extensions\Blocked\{3dad6c5d-2167-4cae-9914-f99e41c12cfa}="" | class={3dad6c5d-2167-4cae-9914-f99e41c12cfa}
+menu-sendto | No Send to | Opens the full menu a little faster | U:{now}\Shell Extensions\Blocked\{7BA4C740-9E81-11CF-99D3-00AA004AE837}="" | class={7BA4C740-9E81-11CF-99D3-00AA004AE837}
+menu-path | No Copy as path | Hides the entry that copies where a file is | U:{now}\Shell Extensions\Blocked\{f3d06e7c-1e45-4a26-847e-f9fcdee59be0}="" | class={f3d06e7c-1e45-4a26-847e-f9fcdee59be0}
+menu-photos | No Edit with Photos | You can still open pictures in Photos | U:{now}\Shell Extensions\Blocked\{BFE0E2A4-C70C-4AD7-AC3D-10D1ECEBB5B4}="" | class={BFE0E2A4-C70C-4AD7-AC3D-10D1ECEBB5B4}
+menu-clipchamp | No Edit with Clipchamp | Hides the video editor | U:{now}\Shell Extensions\Blocked\{8AB635F8-9A67-4698-AB99-784AD929F3B4}="" | class={8AB635F8-9A67-4698-AB99-784AD929F3B4}
+menu-notepad | No Edit in Notepad | Hides Notepad for every file | U:{now}\Shell Extensions\Blocked\{CA6CC9F1-867A-481E-951E-A28C5E4F01EA}="" | class={CA6CC9F1-867A-481E-951E-A28C5E4F01EA}
+menu-paint | No Edit with Paint | Hides Paint for pictures | U:{now}\Shell Extensions\Blocked\{2430F218-B743-4FD6-97BF-5C76541B4AE9}="" | class={2430F218-B743-4FD6-97BF-5C76541B4AE9}
+menu-nvidia | No NVIDIA Control Panel on the desktop menu | You can still open it from Start | U:{now}\Shell Extensions\Blocked\{3D1975AF-48C6-4f8e-A182-BE0E08FA86A9}="" | class={3D1975AF-48C6-4f8e-A182-BE0E08FA86A9}
+menu-amd | No AMD Software on the desktop menu | You can still open it from Start | U:{now}\Shell Extensions\Blocked\{5E2121EE-0300-11D4-8D3B-444553540000}="" | class={5E2121EE-0300-11D4-8D3B-444553540000}
+menu-winrar | No WinRAR | You can still open archives in WinRAR | U:{now}\Shell Extensions\Blocked\{B41DB860-64E4-11D2-9906-E49FADC173CA}="" | class={B41DB860-64E4-11D2-9906-E49FADC173CA}
+menu-sevenzip | No 7-Zip | You can still open archives in 7-Zip | U:{now}\Shell Extensions\Blocked\{23170F69-40C1-278A-1000-000100020000}="" | class={23170F69-40C1-278A-1000-000100020000}
+menu-defender | No Scan with Defender | Defender still checks every file you open | U:{now}\Shell Extensions\Blocked\{09A47860-11B0-4DA5-AFA5-26D86198A780}="" | class={09A47860-11B0-4DA5-AFA5-26D86198A780}
+menu-copyto | Add Copy to folder | Copies files to a folder you pick, without opening it | U:Software\Classes\AllFilesystemObjects\shellex\ContextMenuHandlers\Copy To\="{C2FBB630-2971-11D1-A18C-00C04FD75D13}"
+menu-moveto | Add Move to folder | Moves files to a folder you pick, without opening it | U:Software\Classes\AllFilesystemObjects\shellex\ContextMenuHandlers\Move To\="{C2FBB631-2971-11D1-A18C-00C04FD75D13}"
+
+# Notifications
+sound-default | No default ding | Silences the sound for most small messages | U:AppEvents\Schemes\Apps\.Default\.Default\.Current\=""
+sound-asterisk | No sound for information | Silences message boxes that tell you something | U:AppEvents\Schemes\Apps\.Default\SystemAsterisk\.Current\=""
+sound-exclamation | No sound for warnings | Silences message boxes that warn you | U:AppEvents\Schemes\Apps\.Default\SystemExclamation\.Current\=""
+sound-stop | No sound for errors | Silences message boxes about errors | U:AppEvents\Schemes\Apps\.Default\SystemHand\.Current\=""
+sound-system | No sound for system messages | Silences pop-ups next to the clock | U:AppEvents\Schemes\Apps\.Default\SystemNotification\.Current\=""
+sound-admin | No sound for permission questions | Windows still asks, but quietly | U:AppEvents\Schemes\Apps\.Default\WindowsUAC\.Current\=""
+sound-plug | No sound when you plug something in | No more ding from a loose USB cable | U:AppEvents\Schemes\Apps\.Default\DeviceConnect\.Current\=""
+sound-unplug | No sound when you unplug something | The other half of the same sound | U:AppEvents\Schemes\Apps\.Default\DeviceDisconnect\.Current\=""
+sound-plugfail | No sound when a device fails | Silences the triple beep | U:AppEvents\Schemes\Apps\.Default\DeviceFail\.Current\=""
+sound-mail | No sound for new mail | Silences mail notifications | U:AppEvents\Schemes\Apps\.Default\Notification.Mail\.Current\="";U:AppEvents\Schemes\Apps\.Default\MailBeep\.Current\=""
+sound-message | No sound for new messages | Silences chat notifications from Windows apps | U:AppEvents\Schemes\Apps\.Default\Notification.IM\.Current\="";U:AppEvents\Schemes\Apps\.Default\Notification.SMS\.Current\=""
+sound-calendar | No sound for reminders | Silences calendar reminders | U:AppEvents\Schemes\Apps\.Default\Notification.Reminder\.Current\=""
+sound-nudge | No nudge sound | Silences the message nudge | U:AppEvents\Schemes\Apps\.Default\MessageNudge\.Current\=""
+sound-nearby | No sound for nearby devices | Silences tap and share sounds | U:AppEvents\Schemes\Apps\.Default\ProximityConnection\.Current\="";U:AppEvents\Schemes\Apps\.Default\Notification.Proximity\.Current\=""
+calls-lock | No calls and alarms on the lock screen | Hides reminders and calls while the PC is locked | U:{now}\Notifications\Settings\NOC_GLOBAL_SETTING_ALLOW_CRITICAL_TOASTS_ABOVE_LOCK=0
+lock-toasts | No messages over the lock screen | A second switch that older parts of Windows use | U:{now}\PushNotifications\LockScreenToastEnabled=0
+tiles | No live updates for tiles | Apps stop refreshing tiles you don't see | U:{win}\CurrentVersion\PushNotifications\NoTileApplicationNotification=1 | low
+longer | Notifications stay for 15 seconds | More time to read them | U:Control Panel\Accessibility\MessageDuration=15
+crashwindow | No window after a crash | A crashed program just closes. You don't see why. | M:{win}\Windows Error Reporting\DontShowUI=1
+
+# Windows
+reopenapps | Apps don't come back after a restart | Windows starts clean instead of opening what you had open | U:Software\Microsoft\Windows NT\CurrentVersion\Winlogon\RestartApps=0 | low
+autosignin | No hidden sign-in after updates | Windows no longer signs in by itself to start your apps after a restart | M:{rules}\System\DisableAutomaticRestartSignOn=1 | low
+firstanimation | No welcome animation | New accounts skip the "Hi" screen | M:{rules}\System\EnableFirstLogonAnimation=0
+switchuser | No Switch user | Hides the button on the sign-in screen and in Start | M:{rules}\System\HideFastUserSwitching=1
+signinnetwork | No network button at sign-in | Hides the Wi-Fi list before you sign in. Don't use it if you sign in over Wi-Fi. | M:{win}\System\DontDisplayNetworkSelectionUI=1
+signinblur | No blur at sign-in | The sign-in screen shows your picture sharp | M:{win}\System\DisableAcrylicBackgroundOnLogon=1
+closehung | Close frozen apps at shutdown | Windows no longer waits for apps that don't answer. Save your work first. | U:Control Panel\Desktop\AutoEndTasks="1" | unsafe
+hungtime | Notice frozen apps sooner | Windows says an app is frozen after three seconds instead of five | U:Control Panel\Desktop\HungAppTimeout="3000" | signout
+paintversion | Windows version on the desktop | Shows the version in the corner of your screen | U:Control Panel\Desktop\PaintDesktopVersion=1 | signout
+caret | Wider text cursor | Easier to find while you type | U:Control Panel\Desktop\CaretWidth=3 | signout
+blink | Text cursor doesn't blink | A calm line instead of a blinking one | U:Control Panel\Desktop\CursorBlinkRate="-1" | signout
+flash | Taskbar flashes three times | Apps that want attention stop sooner | U:Control Panel\Desktop\ForegroundFlashCount=3 | signout
+scrollbars | Scroll bars always visible | They no longer shrink to a thin line | U:Control Panel\Accessibility\DynamicScrollbars=0 | tell
+titlecolor | Colored title bars | Your accent color marks the window in front | U:Software\Microsoft\Windows\DWM\ColorPrevalence=1 | tell
+taskbarcolor | Colored taskbar and Start | Uses your accent color. Needs the dark taskbar. | U:{now}\Themes\Personalize\ColorPrevalence=1 | tell
+accentauto | Accent color from your wallpaper | Windows picks a color that fits your picture | U:Control Panel\Desktop\AutoColorization=1 | tell
+colorkeys | No color filter shortcut | Ctrl+Windows+C no longer turns your screen gray | U:Software\Microsoft\ColorFiltering\HotkeyEnabled=0
+contrast | No high contrast shortcut | Alt+Shift+Print Screen no longer changes your colors | U:Control Panel\Accessibility\HighContrast\Flags="122" | signout
+smartclipboard | No suggested actions | Copying a date or number no longer opens a bar | U:{now}\SmartActionPlatform\SmartClipboard\Disabled=1
+snapedge | Snap only at the edge | Windows no longer snap before they touch the edge | U:{adv}\DITest=0 | tell
+snapfill | Snapped windows keep their size | A snapped window no longer grows to fill the free space | U:{adv}\SnapFill=0 | tell
+snapjoint | Resize one window at a time | Resizing a snapped window leaves its neighbor alone | U:{adv}\JointResize=0 | tell
+fullsnip | Print Screen for other apps | Lets apps like ShareX take the key from Snipping Tool | M:{win}\Explorer\MakePrintScreenKeyYieldable=1 | signout
+edgeswipe | No swipes from the screen edge | For touch screens. Nothing opens when you swipe in a game. | M:{win}\EdgeUI\AllowEdgeSwipe=0 | restart
+helpsticker | No help stickers | Hides hints about Windows features | M:{win}\EdgeUI\DisableHelpSticker=1
+appcounting | No record of the apps you use most | Windows stops counting for its lists | U:{win}\EdgeUI\DisableMFUTracking=1
+f1help | No online help on F1 | Pressing F1 on the desktop no longer opens a website | U:{ms}\Assistance\Client\1.0\NoOnlineAssist=1
+heap | No protection for crashing programs | Windows slows a program down after it crashes often. This stops that, but it may crash more. | M:SOFTWARE\Microsoft\FTH\Enabled=0 | unsafe low restart
+carddelay | More time before a driver reset | The graphics card gets eight seconds instead of two before Windows restarts its driver. Can help with "driver stopped" crashes. | M:SYSTEM\CurrentControlSet\Control\GraphicsDrivers\TdrDelay=8 | unsafe restart
+webprint | No printing over the internet | Your own printer still works | M:{ms}\Windows NT\Printers\DisableHTTPPrinting=1
+webdrivers | No printer drivers from the internet | Windows no longer downloads drivers over an insecure connection | M:{ms}\Windows NT\Printers\DisableWebPnPDownload=1
+onlineprints | No online picture orders | Removes an old Windows assistant | M:{rules}\Explorer\NoOnlinePrintsWizard=1
+webpublish | No web publishing | Removes another old assistant | M:{rules}\Explorer\NoPublishingWizard=1
+webservices | No list of web services | Windows stops downloading providers for those assistants | M:{rules}\Explorer\NoWebServices=1
+
+# Input
+wheel | Scrolling only moves the window in front | A slip of the mouse wheel no longer scrolls a window behind | U:Control Panel\Desktop\MouseWheelRouting=0 | signout
+doublespace | No full stop after two spaces | For the on-screen keyboard | U:Software\Microsoft\TabletTip\1.7\EnableDoubleTapSpace=0
+capitals | No automatic capital letters | For the on-screen keyboard | U:Software\Microsoft\TabletTip\1.7\EnableAutoShiftEngage=0
+shiftlock | No Caps Lock on double tap | For the on-screen keyboard | U:Software\Microsoft\TabletTip\1.7\EnableShiftLock=0
+touchicon | No keyboard icon next to the clock | Hides the button for the on-screen keyboard | U:Software\Microsoft\TabletTip\1.7\TipbandDesiredVisibility=0 | explorer
+wordhints | No word suggestions while you type | For your real keyboard | U:Software\Microsoft\Input\Settings\EnableHwkbTextPrediction=0
+languagehints | No suggestions in several languages | Windows stops guessing which language you type | U:Software\Microsoft\Input\Settings\MultilingualEnabled=0
+usbsuspend | USB ports never nap | Keeps the ports for your mouse and headset awake, whichever power plan is on | M:SYSTEM\CurrentControlSet\Services\USB\DisableSelectiveSuspend=1 | low restart
+deviceapps | No apps installed by your mouse | Plugging in a mouse or keyboard no longer opens its maker's installer | M:{now}\Device Installer\DisableCoInstallers=1
+
+# Background
+lighting | No Windows lighting control | Windows stops controlling the lights of your keyboard and mouse, so their own app can | U:Software\Microsoft\Lighting\AmbientLightingEnabled=0 | low
+lightingapps | Apps can't change your lights | Games and apps no longer control your keyboard lights through Windows | U:Software\Microsoft\Lighting\ControlledByForegroundApp=0
+delivery | No content from Microsoft | One switch for suggested apps, tips and pictures | U:{now}\ContentDeliveryManager\ContentDeliveryAllowed=0 | low
+delivery-features | No content features | Stops the part that manages those suggestions | U:{now}\ContentDeliveryManager\FeatureManagementEnabled=0
+delivery-timeline | No timeline suggestions | Hides offers in Task View | U:{now}\ContentDeliveryManager\SubscribedContent-353698Enabled=0
+delivery-lock | No daily lock screen pictures | Windows stops downloading a new picture each day | U:{now}\ContentDeliveryManager\RotatingLockScreenEnabled=0 | low
+phonelink | No phone setup | Windows stops offering to connect your phone | U:{now}\Mobility\OptedIn=0
+phonelinkrun | No phone connection in the background | Phone Link stops keeping a connection open | U:{now}\Mobility\PhoneLinkEnabled=0 | low
+onedrive-off | OneDrive never starts | Only if you don't use it. Files that are only in the cloud can't be opened until you turn this off again. | M:{win}\OneDrive\DisableFileSyncNGSC=1 | unsafe medium restart
+onedrive-quiet | OneDrive waits until you sign in | No traffic before that | M:SOFTWARE\Microsoft\OneDrive\PreventNetworkTrafficPreUserSignIn=1 | low
+onedrive-save | Files are saved on your PC first | Apps no longer pick OneDrive as the place to save | M:{win}\OneDrive\DisableLibrariesDefaultSaveToOneDrive=1
+onedrive-folders | OneDrive can't take over your desktop | It can no longer move Desktop and Documents into the cloud | M:{ms}\OneDrive\KFMBlockOptIn=1
+filehistory-off | No File History | Turns off the old backup feature. Leave it on if you use it. | M:{win}\FileHistory\Disabled=1 | unsafe low
+widgets-lock | No widgets on the lock screen | No weather and news before you sign in | M:{ms}\Dsh\DisableWidgetsOnLockScreen=1
+widgets-board | No widgets board | Turns off the panel itself, and leaves the weather on the taskbar | M:{ms}\Dsh\DisableWidgetsBoard=1 | low restart
+hosts | Fewer Windows processes | Windows services share processes, which saves some memory. One crash can then stop several of them. | M:SYSTEM\CurrentControlSet\Control\SvcHostSplitThresholdInKB=67108864 | unsafe low restart
+gamerecord | Windows recorder off for good | Turns off Game Bar recording for all accounts. Other recorders still work. | M:{win}\GameDVR\AllowGameDVR=0 | low restart
+
+# Ping
+foreground | Updates you start use half your internet | Leaves room for a game while a Store download runs | M:{win}\DeliveryOptimization\DOPercentageMaxForegroundBandwidth=50 | low
+teredo | No Teredo | Turns off an old way to reach IPv6. Xbox party chat and some Xbox games need it. | M:{win}\TCPIP\v6Transition\Teredo_State="Disabled" | unsafe restart
+isatap | No ISATAP | Turns off another old way to reach IPv6. Home networks don't use it. | M:{win}\TCPIP\v6Transition\ISATAP_State="Disabled" | restart
+sixtofour | No 6to4 | The last of the three old ways to reach IPv6 | M:{win}\TCPIP\v6Transition\6to4_State="Disabled" | restart
+mapperio | No network map requests | Your PC stops drawing a map of your network | M:{win}\LLTD\EnableLLTDIO=0
+mapperanswer | No answers to network maps | Other PCs can't find yours that way | M:{win}\LLTD\EnableRspndr=0
+hotspots | No sign-in to Wi-Fi hotspots by Windows | You open the sign-in page of a hotel or café yourself | M:{win}\HotspotAuthentication\Enabled=0
+openwifi | No automatic open Wi-Fi | Windows doesn't join open networks by itself | M:SOFTWARE\Microsoft\WcmSvc\wifinetworkmanager\config\AutoConnectAllowedOEM=0
+probe | No internet check | Windows stops contacting Microsoft to test your internet. Some apps may think you are offline. | M:{win}\NetworkConnectivityStatusIndicator\NoActiveProbe=1 | unsafe restart
+
+# Updates
+askdownload | Ask before downloading updates | Nothing downloads while you play. You have to start updates yourself to stay safe. | M:{win}\WindowsUpdate\AU\AUOptions=2;M:{win}\WindowsUpdate\AU\NoAutoUpdate=0 | unsafe medium
+recommendedupdates | Only important updates by themselves | Recommended ones wait until you pick them | M:{win}\WindowsUpdate\AU\IncludeRecommendedUpdates=0
+metered | No updates over a limited connection | Phone hotspots don't lose data to updates | M:SOFTWARE\Microsoft\WindowsUpdate\UX\Settings\AllowAutoWindowsUpdateDownloadOverMeteredNetwork=0 | default
+restartnote | Tell me before a restart | Windows shows a message when an update needs a restart | M:SOFTWARE\Microsoft\WindowsUpdate\UX\Settings\RestartNotificationsAllowed2=1
+notearly | No early features | You get new features later, when others have tested them | M:SOFTWARE\Microsoft\WindowsUpdate\UX\Settings\IsContinuousInnovationOptedIn=0 | default
+expedited | No hurried restarts | Windows doesn't restart as soon as possible after an update | M:SOFTWARE\Microsoft\WindowsUpdate\UX\Settings\IsExpedited=0 | default
+microsoftupdates | Updates for other Microsoft apps | Office and others update together with Windows | M:SOFTWARE\Microsoft\WindowsUpdate\UX\Settings\AllowMUUpdateService=1
+storeupgrade | No Windows upgrade offers in the Store | The Store stops offering the next Windows version | M:{ms}\WindowsStore\DisableOSUpgrade=1
+deviceinfo | No device pictures and apps from the internet | Windows stops looking up what your devices look like | M:{win}\Device Metadata\PreventDeviceMetadataFromNetwork=1 | low
+drivererrors | No reports about missing drivers | Windows stops telling Microsoft that a device has no driver | M:{win}\DeviceInstall\Settings\DisableSendGenericDriverNotFoundToWER=1
+driverrequests | No requests for extra device software | Windows stops asking Microsoft for more software for a device | M:{win}\DeviceInstall\Settings\DisableSendRequestAdditionalSoftwareToWER=1
+driverballoons | No messages while a device installs | Devices install quietly | M:{win}\DeviceInstall\Settings\DisableBalloonTips=1
+# Browsers | app=edge | Edge then says it's managed, which is normal.
+edge-spotlight | Edge: no Microsoft offers | Hides tips and offers for Microsoft services | M:{edge}\SpotlightExperiencesAndRecommendationsEnabled=0
+edge-recommend | Edge: no feature tips | Edge stops showing you what you could try | M:{edge}\ShowRecommendationsEnabled=0
+edge-shopping | Edge: no shopping helper | No coupons and price comparisons while you shop | M:{edge}\EdgeShoppingAssistantEnabled=0 | low
+edge-news | Edge: no news on new tabs | New tabs open faster without the news feed | M:{edge}\NewTabPageContentEnabled=0 | low
+edge-topsites | Edge: no ads in quick links | Hides the sponsored links on new tabs | M:{edge}\NewTabPageHideDefaultTopSites=1
+edge-prerender | Edge: no new tab kept ready | Frees the memory that Edge uses for a hidden new tab | M:{edge}\NewTabPagePrerenderEnabled=0 | low
+edge-tabcopilot | Edge: no Copilot on new tabs | Removes the chat box from new tabs | M:{edge}\NewTabPageBingChatEnabled=0
+edge-rewards | Edge: no Rewards | Hides points and Rewards messages | M:{edge}\ShowMicrosoftRewards=0
+edge-copilotpage | Edge: Copilot can't read your pages | Copilot no longer sees the website you are on | M:{edge}\CopilotPageContext=0
+edge-copilot365 | Edge: no Microsoft 365 Copilot button | Hides the button next to the menu | M:{edge}\Microsoft365CopilotChatIconEnabled=0
+edge-data | Edge: only required data | Edge sends Microsoft the least a home PC allows | M:{edge}\DiagnosticData=1
+edge-donottrack | Edge: asks sites not to track you | Sends a request that sites may ignore | M:{edge}\ConfigureDoNotTrack=1
+edge-customize | Edge: no site suggestions in the side bar | The side bar no longer offers websites | M:{edge}\PersonalizeTopSitesInCustomizeSidebarEnabled=0
+edge-firstrun | Edge: no welcome pages | Skips the setup pages of a new profile | M:{edge}\HideFirstRunExperience=1
+edge-import | Edge: doesn't copy from other browsers | Edge no longer takes over your data the first time it opens | M:{edge}\AutoImportAtFirstRun=4
+edge-promotabs | Edge: no promotion tabs | Edge no longer opens a page about itself after an update | M:{edge}\PromotionalTabsEnabled=0
+edge-dragdrop | Edge: no search when you drag text | Dragging a link or text no longer opens a panel | M:{edge}\SuperDragDropEnabled=0
+edge-minimenu | Edge: no menu when you select text | The small menu above selected text stays away | M:{edge}\QuickSearchShowMiniMenu=0
+edge-visualsearch | Edge: no search button on pictures | Hides the button that shows up on pictures | M:{edge}\VisualSearchEnabled=0
+edge-drop | Edge: no Drop | Removes the panel that sends files to your phone | M:{edge}\EdgeEDropEnabled=0
+edge-workspaces | Edge: no Workspaces | Removes shared tab groups | M:{edge}\EdgeWorkspacesEnabled=0
+edge-wallet | Edge: no Wallet checkout | Edge no longer offers to pay for you | M:{edge}\EdgeWalletCheckoutEnabled=0
+edge-tree | Edge: no E-tree | Removes the game that plants trees in Wallet | M:{edge}\EdgeWalletEtreeEnabled=0
+edge-donate | Edge: no donation offers | Hides donations in Wallet | M:{edge}\WalletDonationEnabled=0
+edge-assets | Edge: no extra downloads for features | Edge no longer downloads parts for features in the background | M:{edge}\EdgeAssetDeliveryServiceEnabled=0 | low
+edge-experiments | Edge: no experiments | Microsoft can no longer switch on test features | M:{edge}\ExperimentationAndConfigurationServiceControl=0
+edge-essentials | Edge: no Browser essentials button | Hides the heart button in the toolbar | M:{edge}\PinBrowserEssentialsToolbarButton=0
+edge-perftips | Edge: no performance messages | Edge stops telling you about heavy tabs | M:{edge}\PerformanceDetectorEnabled=0
+edge-naverrors | Edge: no web service for failed pages | Failed pages are no longer sent to Microsoft for suggestions | M:{edge}\ResolveNavigationErrorsUseWebService=0
+edge-acrobat | Edge: no Adobe button in PDFs | Hides the offer to buy Acrobat | M:{edge}\ShowAcrobatSubscriptionButton=0
+edge-pdfdefault | Edge: no question about PDFs | Edge stops asking to open all your PDFs | M:{edge}\ShowPDFDefaultRecommendationsEnabled=0
+edge-office | Edge: no Office button in favorites | Hides the Office shortcut in the favorites bar | M:{edge}\ShowOfficeShortcutInFavoritesBar=0
+edge-searchbar | Edge: no search bar on the desktop | Edge can't put a search bar on your desktop | M:{edge}\SearchbarAllowed=0 | low
+edge-insider | Edge: no offers for test versions | Hides ads for Edge Beta and Dev | M:{edge}\MicrosoftEdgeInsiderPromotionEnabled=0
+edge-editor | Edge: no online spell check | What you type is no longer sent to Microsoft Editor | M:{edge}\MicrosoftEditorProofingEnabled=0
+edge-synonyms | Edge: no synonym suggestions | The spell checker stops offering other words | M:{edge}\MicrosoftEditorSynonymsEnabled=0
+edge-prediction | Edge: no guesses for your next word | Edge no longer finishes your sentences | M:{edge}\TextPredictionEnabled=0
+edge-formai | Edge: no smart form filling | Edge no longer uses AI to guess form fields | M:{edge}\EdgeAutofillMlEnabled=0
+edge-themeai | Edge: no AI themes | Removes themes made by AI | M:{edge}\AIGenThemesEnabled=0
+edge-historyai | Edge: no AI search in your history | Your history is no longer read by an AI model | M:{edge}\EdgeHistoryAISearchEnabled=0
+edge-compose | Edge: no writing helper | Edge stops offering to write text for you | M:{edge}\ComposeInlineEnabled=0
+edge-games | Edge: no games button | Removes the games panel | M:{edge}\AllowGamesMenu=0
+edge-links | Edge: no list of shared links | Edge no longer collects links from your Microsoft 365 chats | M:{edge}\SharedLinksEnabled=0
+edge-tabservice | Edge: no help from Microsoft with tab groups | Tab titles and addresses are no longer sent away to name groups | M:{edge}\TabServicesEnabled=0
+edge-strict | Edge: strict tracking protection | Blocks most trackers. Some sites may not work right. | M:{edge}\TrackingPrevention=3 | unsafe
+edge-pip | Edge: no floating video button | Hides the button that shows up on videos | M:{edge}\PictureInPictureOverlayEnabled=0
+edge-captions | Edge: no live captions | Edge no longer turns sound into text | M:{edge}\LiveCaptionsAllowed=0
+edge-phoneupload | Edge: no upload from phone | Removes the phone option when you pick a file | M:{edge}\UploadFromPhoneEnabled=0
+edge-readaloud | Edge: no read aloud | Removes the voice that reads pages to you | M:{edge}\ReadAloudEnabled=0
+edge-efficiency | Edge: always saves power | Edge slows down its own background work all the time | M:{edge}\EfficiencyMode=0 | low
+edge-sideopen | Edge: sites can't open the side bar | Websites no longer open themselves in the side bar | M:{edge}\EdgeOpenInSidebarEnabled=0
+edge-region | Edge: sites don't see your region format | Stops sharing your Windows region with websites | M:{edge}\DefaultShareAdditionalOSRegionSetting=2
+edge-dailypicture | Edge: no daily picture on new tabs | New tabs stay plain and load less | M:{edge}\NewTabPageAllowedBackgroundTypes=1 | low
+edge-quicklinks | Edge: no quick links on new tabs | Hides the row of websites | M:{edge}\NewTabPageQuickLinksEnabled=0
+edge-launcher | Edge: no app launcher on new tabs | Hides the menu with Microsoft 365 apps | M:{edge}\NewTabPageAppLauncherEnabled=0
+edge-suggest | Edge: no guesses while you type | The address bar stops sending each letter you type to the search engine | M:{edge}\SearchSuggestEnabled=0
+edge-preload | Edge: no pages loaded ahead | Pages you may never open are no longer loaded in the background | M:{edge}\NetworkPredictionOptions=2 | low
+edge-cast | Edge: no search for TVs | Stops looking for Chromecasts and TVs on your network. You can no longer cast. | M:{edge}\EnableMediaRouter=0 | low
+edge-cards | Edge: no saved payment cards | Stops saving and filling in cards | M:{edge}\AutofillCreditCardEnabled=0
+edge-addresses | Edge: no saved addresses | Stops saving and filling in names and addresses | M:{edge}\AutofillAddressEnabled=0
+edge-payment | Edge: shops can't check your payment methods | Websites no longer see if you have a payment method saved | M:{edge}\PaymentMethodQueryEnabled=0
+edge-notices | Edge: sites can't ask for notifications | No more questions about notifications. Sites you allowed before stop too. | M:{edge}\DefaultNotificationsSetting=2
+edge-place | Edge: sites can't ask for your location | Maps in the browser no longer know where you are | M:{edge}\DefaultGeolocationSetting=2
+edge-sensors | Edge: sites can't read motion sensors | Mostly for laptops and tablets | M:{edge}\DefaultSensorsSetting=2
+edge-bluetooth | Edge: sites can't use Bluetooth | Websites can no longer ask to connect to a device | M:{edge}\DefaultWebBluetoothGuardSetting=2
+edge-usb | Edge: sites can't use USB devices | Some tools that update keyboards or phones on a website need this. Turn it back on for them. | M:{edge}\DefaultWebUsbGuardSetting=2
+edge-hid | Edge: sites can't use your mouse or controller directly | Some mice and keyboards are set up on a website and need this. Turn it back on for them. | M:{edge}\DefaultWebHidGuardSetting=2
+edge-serial | Edge: sites can't use serial ports | Only used by tools for circuit boards | M:{edge}\DefaultSerialGuardSetting=2
+edge-idle | Edge: sites can't see when you are away | Websites no longer learn when you leave your PC | M:{edge}\DefaultIdleDetectionSetting=2
+edge-fonts | Edge: sites can't list your fonts | Your list of fonts can help websites recognize you | M:{edge}\DefaultLocalFontsSetting=2
+edge-translate | Edge: no offer to translate | The bar that offers to translate pages stays away | M:{edge}\TranslateEnabled=0
+edge-feedback | Edge: no feedback form | Removes the way to send feedback | M:{edge}\UserFeedbackAllowed=0
+edge-thirdcookies | Edge: no cookies from other sites | Ads can follow you less. A few sign-in buttons may stop working. | M:{edge}\BlockThirdPartyCookies=1
+edge-autoplay | Edge: videos don't start by themselves | Saves internet and processor. You click play yourself. | M:{edge}\AutoplayAllowed=0 | low
+edge-download | Edge: ask where to save | You choose a folder for each download | M:{edge}\PromptForDownloadLocation=1
+edge-localai | Edge: no AI model on your drive | Stops the download of an AI model that can take several gigabytes | M:{edge}\GenAILocalFoundationalModelSettings=1 | low
+edge-aiapi | Edge: sites can't use built-in AI | Websites can no longer run an AI model on your PC | M:{edge}\BuiltInAIAPIsEnabled=0 | low
+edge-webrtc | Edge: no call recordings for websites | Sites like Meet can no longer collect call logs from your PC | M:{edge}\WebRtcEventLogCollectionAllowed=0;M:{edge}\WebRtcTextLogCollectionAllowed=0
+edge-errorpages | Edge: no web service for error pages | A page that isn't found is no longer reported to get suggestions | M:{edge}\AlternateErrorPagesEnabled=0
+# Browsers | app=chrome | Chrome then says it's managed, which is normal.
+chrome-usage | Chrome: no usage reports | Chrome stops sending statistics and crashes to Google | M:{chrome}\MetricsReportingEnabled=0
+chrome-urls | Chrome: no visited addresses to Google | Stops sending the pages you open to improve Google's services | M:{chrome}\UrlKeyedAnonymizedDataCollectionEnabled=0
+chrome-ads | Chrome: no ad topics | Chrome no longer works out your interests for ads | M:{chrome}\PrivacySandboxPromptEnabled=0;M:{chrome}\PrivacySandboxAdTopicsEnabled=0;M:{chrome}\PrivacySandboxAdMeasurementEnabled=0;M:{chrome}\PrivacySandboxSiteEnabledAdsEnabled=0
+chrome-promotions | Chrome: no promotions | Hides ads for Google features | M:{chrome}\PromotionsEnabled=0
+chrome-lens | Chrome: no Google Lens overlay | Removes the search on top of a page | M:{chrome}\LensOverlaySettings=1
+chrome-lensregion | Chrome: no Google Lens in the right-click menu | Removes the option to search with a picture | M:{chrome}\LensRegionSearchEnabled=0
+chrome-lenstab | Chrome: no Google Lens on new tabs | Hides the camera in the search box | M:{chrome}\LensDesktopNTPSearchEnabled=0
+chrome-ai | Chrome: no AI features | Sets everything new with AI to off | M:{chrome}\GenAiDefaultSettings=2
+chrome-gemini | Chrome: no Gemini | Removes the Gemini button and panel | M:{chrome}\GeminiSettings=1 | low
+chrome-write | Chrome: no writing helper | Chrome stops offering to write text for you | M:{chrome}\HelpMeWriteSettings=2
+chrome-themeai | Chrome: no AI themes | Removes themes made by AI | M:{chrome}\CreateThemesSettings=2
+chrome-historyai | Chrome: no AI search in your history | Your history is no longer read by an AI model | M:{chrome}\HistorySearchSettings=2
+chrome-compare | Chrome: no AI tab comparison | Chrome no longer compares the products in your tabs | M:{chrome}\TabCompareSettings=2
+chrome-devai | Chrome: no AI in developer tools | Developer tools no longer send code to Google | M:{chrome}\DevToolsGenAiSettings=2
+chrome-aimode | Chrome: no AI Mode in the address bar | Hides the AI Mode button | M:{chrome}\AIModeSettings=1
+chrome-sharecontent | Chrome: no sharing pages with AI Mode | Pages are no longer sent to Google's AI search | M:{chrome}\SearchContentSharingSettings=1
+chrome-safesurveys | Chrome: no surveys about warnings | Chrome doesn't ask you what you think of a warning. The warnings stay. | M:{chrome}\SafeBrowsingSurveysEnabled=0
+chrome-cards-tab | Chrome: no cards on new tabs | Hides shopping carts and files on new tabs | M:{chrome}\NTPCardsVisible=0
+chrome-sidesearch | Chrome: no Google side panel | Removes the search panel at the side | M:{chrome}\GoogleSearchSidePanelEnabled=0
+chrome-suggest | Chrome: no guesses while you type | The address bar stops sending each letter you type to the search engine | M:{chrome}\SearchSuggestEnabled=0
+chrome-preload | Chrome: no pages loaded ahead | Pages you may never open are no longer loaded in the background | M:{chrome}\NetworkPredictionOptions=2 | low
+chrome-cast | Chrome: no search for TVs | Stops looking for Chromecasts and TVs on your network. You can no longer cast. | M:{chrome}\EnableMediaRouter=0 | low
+chrome-cards | Chrome: no saved payment cards | Stops saving and filling in cards | M:{chrome}\AutofillCreditCardEnabled=0
+chrome-addresses | Chrome: no saved addresses | Stops saving and filling in names and addresses | M:{chrome}\AutofillAddressEnabled=0
+chrome-payment | Chrome: shops can't check your payment methods | Websites no longer see if you have a payment method saved | M:{chrome}\PaymentMethodQueryEnabled=0
+chrome-notices | Chrome: sites can't ask for notifications | No more questions about notifications. Sites you allowed before stop too. | M:{chrome}\DefaultNotificationsSetting=2
+chrome-place | Chrome: sites can't ask for your location | Maps in the browser no longer know where you are | M:{chrome}\DefaultGeolocationSetting=2
+chrome-sensors | Chrome: sites can't read motion sensors | Mostly for laptops and tablets | M:{chrome}\DefaultSensorsSetting=2
+chrome-bluetooth | Chrome: sites can't use Bluetooth | Websites can no longer ask to connect to a device | M:{chrome}\DefaultWebBluetoothGuardSetting=2
+chrome-usb | Chrome: sites can't use USB devices | Some tools that update keyboards or phones on a website need this. Turn it back on for them. | M:{chrome}\DefaultWebUsbGuardSetting=2
+chrome-hid | Chrome: sites can't use your mouse or controller directly | Some mice and keyboards are set up on a website and need this. Turn it back on for them. | M:{chrome}\DefaultWebHidGuardSetting=2
+chrome-serial | Chrome: sites can't use serial ports | Only used by tools for circuit boards | M:{chrome}\DefaultSerialGuardSetting=2
+chrome-idle | Chrome: sites can't see when you are away | Websites no longer learn when you leave your PC | M:{chrome}\DefaultIdleDetectionSetting=2
+chrome-fonts | Chrome: sites can't list your fonts | Your list of fonts can help websites recognize you | M:{chrome}\DefaultLocalFontsSetting=2
+chrome-translate | Chrome: no offer to translate | The bar that offers to translate pages stays away | M:{chrome}\TranslateEnabled=0
+chrome-feedback | Chrome: no feedback form | Removes the way to send feedback | M:{chrome}\UserFeedbackAllowed=0
+chrome-thirdcookies | Chrome: no cookies from other sites | Ads can follow you less. A few sign-in buttons may stop working. | M:{chrome}\BlockThirdPartyCookies=1
+chrome-autoplay | Chrome: videos don't start by themselves | Saves internet and processor. You click play yourself. | M:{chrome}\AutoplayAllowed=0 | low
+chrome-download | Chrome: ask where to save | You choose a folder for each download | M:{chrome}\PromptForDownloadLocation=1
+chrome-localai | Chrome: no AI model on your drive | Stops the download of an AI model that can take several gigabytes | M:{chrome}\GenAILocalFoundationalModelSettings=1 | low
+chrome-aiapi | Chrome: sites can't use built-in AI | Websites can no longer run an AI model on your PC | M:{chrome}\BuiltInAIAPIsEnabled=0 | low
+chrome-webrtc | Chrome: no call recordings for websites | Sites like Meet can no longer collect call logs from your PC | M:{chrome}\WebRtcEventLogCollectionAllowed=0;M:{chrome}\WebRtcTextLogCollectionAllowed=0
+chrome-errorpages | Chrome: no web service for error pages | A page that isn't found is no longer reported to get suggestions | M:{chrome}\AlternateErrorPagesEnabled=0
+chrome-default | Chrome: no question about the default browser | It stops asking to be your main browser | M:{chrome}\DefaultBrowserSettingEnabled=0
+chrome-savings | Chrome: frees as much memory as it can | Tabs you don't use give their memory back sooner. Needs the unused tabs switch in Background. | M:{chrome}\MemorySaverModeSavings=2 | medium
+chrome-spell | Chrome: no spell check on the internet | What you type is no longer sent away to be checked | M:{chrome}\SpellCheckServiceEnabled=0
+chrome-domains | Chrome: no connection reports to Google | Stops reports about sites that fail to load | M:{chrome}\DomainReliabilityAllowed=0
+chrome-surveys | Chrome: no surveys | Stops questions about how you like the browser | M:{chrome}\FeedbackSurveysEnabled=0
+chrome-shopping | Chrome: no price tracking | Removes the shopping features | M:{chrome}\ShoppingListEnabled=0
+chrome-media | Chrome: no video suggestions | Stops suggestions for things to watch | M:{chrome}\MediaRecommendationsEnabled=0
+chrome-sharing | Chrome: no sharing menu | Removes the share button in the address bar | M:{chrome}\DesktopSharingHubEnabled=0
+# Browsers | app=brave | Brave then says it's managed, which is normal.
+brave-rewards | Brave: no Rewards | Removes Brave's own ads and coins | M:{brave}\BraveRewardsDisabled=1 | low
+brave-wallet | Brave: no crypto wallet | Removes the wallet | M:{brave}\BraveWalletDisabled=1 | low
+brave-vpn | Brave: no VPN offers | Removes the paid VPN and its service button | M:{brave}\BraveVPNDisabled=1
+brave-leo | Brave: no Leo | Removes the AI assistant | M:{brave}\BraveAIChatEnabled=0 | low
+brave-tor | Brave: no Tor windows | Removes private windows with Tor | M:{brave}\TorDisabled=1
+brave-news | Brave: no Brave News | New tabs load less without the news feed | M:{brave}\BraveNewsDisabled=1 | low
+brave-talk | Brave: no Brave Talk | Removes the video call button | M:{brave}\BraveTalkDisabled=1
+brave-speedreader | Brave: no Speedreader | Pages always look the way the site made them | M:{brave}\BraveSpeedreaderEnabled=0
+brave-wayback | Brave: no Wayback Machine offers | Missing pages no longer offer an old copy | M:{brave}\BraveWaybackMachineEnabled=0
+brave-p3a | Brave: no usage statistics | Brave stops sending its anonymous statistics | M:{brave}\BraveP3AEnabled=0
+brave-ping | Brave: no daily count | Brave no longer tells its maker that you used it today | M:{brave}\BraveStatsPingEnabled=0
+brave-discovery | Brave: no help for Brave Search | Pages you visit are never used to build Brave's search | M:{brave}\BraveWebDiscoveryEnabled=0
+brave-playlist | Brave: no Playlist | Removes the list that saves videos | M:{brave}\BravePlaylistEnabled=0
+brave-suggest | Brave: no guesses while you type | The address bar stops sending each letter you type to the search engine | M:{brave}\SearchSuggestEnabled=0
+brave-preload | Brave: no pages loaded ahead | Pages you may never open are no longer loaded in the background | M:{brave}\NetworkPredictionOptions=2 | low
+brave-cast | Brave: no search for TVs | Stops looking for Chromecasts and TVs on your network. You can no longer cast. | M:{brave}\EnableMediaRouter=0 | low
+brave-cards | Brave: no saved payment cards | Stops saving and filling in cards | M:{brave}\AutofillCreditCardEnabled=0
+brave-addresses | Brave: no saved addresses | Stops saving and filling in names and addresses | M:{brave}\AutofillAddressEnabled=0
+brave-payment | Brave: shops can't check your payment methods | Websites no longer see if you have a payment method saved | M:{brave}\PaymentMethodQueryEnabled=0
+brave-notices | Brave: sites can't ask for notifications | No more questions about notifications. Sites you allowed before stop too. | M:{brave}\DefaultNotificationsSetting=2
+brave-place | Brave: sites can't ask for your location | Maps in the browser no longer know where you are | M:{brave}\DefaultGeolocationSetting=2
+brave-sensors | Brave: sites can't read motion sensors | Mostly for laptops and tablets | M:{brave}\DefaultSensorsSetting=2
+brave-bluetooth | Brave: sites can't use Bluetooth | Websites can no longer ask to connect to a device | M:{brave}\DefaultWebBluetoothGuardSetting=2
+brave-usb | Brave: sites can't use USB devices | Some tools that update keyboards or phones on a website need this. Turn it back on for them. | M:{brave}\DefaultWebUsbGuardSetting=2
+brave-hid | Brave: sites can't use your mouse or controller directly | Some mice and keyboards are set up on a website and need this. Turn it back on for them. | M:{brave}\DefaultWebHidGuardSetting=2
+brave-serial | Brave: sites can't use serial ports | Only used by tools for circuit boards | M:{brave}\DefaultSerialGuardSetting=2
+brave-idle | Brave: sites can't see when you are away | Websites no longer learn when you leave your PC | M:{brave}\DefaultIdleDetectionSetting=2
+brave-fonts | Brave: sites can't list your fonts | Your list of fonts can help websites recognize you | M:{brave}\DefaultLocalFontsSetting=2
+brave-translate | Brave: no offer to translate | The bar that offers to translate pages stays away | M:{brave}\TranslateEnabled=0
+brave-feedback | Brave: no feedback form | Removes the way to send feedback | M:{brave}\UserFeedbackAllowed=0
+brave-thirdcookies | Brave: no cookies from other sites | Ads can follow you less. A few sign-in buttons may stop working. | M:{brave}\BlockThirdPartyCookies=1
+brave-autoplay | Brave: videos don't start by themselves | Saves internet and processor. You click play yourself. | M:{brave}\AutoplayAllowed=0 | low
+brave-download | Brave: ask where to save | You choose a folder for each download | M:{brave}\PromptForDownloadLocation=1
+brave-default | Brave: no question about the default browser | It stops asking to be your main browser | M:{brave}\DefaultBrowserSettingEnabled=0
+brave-savings | Brave: frees as much memory as it can | Tabs you don't use give their memory back sooner. Needs the unused tabs switch in Background. | M:{brave}\MemorySaverModeSavings=2 | medium
+brave-spell | Brave: no spell check on the internet | What you type is no longer sent away to be checked | M:{brave}\SpellCheckServiceEnabled=0
+brave-domains | Brave: no connection reports to Google | Stops reports about sites that fail to load | M:{brave}\DomainReliabilityAllowed=0
+brave-surveys | Brave: no surveys | Stops questions about how you like the browser | M:{brave}\FeedbackSurveysEnabled=0
+brave-shopping | Brave: no price tracking | Removes the shopping features | M:{brave}\ShoppingListEnabled=0
+brave-media | Brave: no video suggestions | Stops suggestions for things to watch | M:{brave}\MediaRecommendationsEnabled=0
+brave-sharing | Brave: no sharing menu | Removes the share button in the address bar | M:{brave}\DesktopSharingHubEnabled=0

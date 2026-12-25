@@ -1,0 +1,28 @@
+<UserControl x:Class="Encore.Menu.GuidesSection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Encore.Controls">
+  <DockPanel>
+    <DockPanel DockPanel.Dock="Top" Margin="36,0,36,14">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button x:Name="App" Click="OnApp" Margin="0,0,8,0" />
+        <Button Content="Newest driver" Click="OnDriver" />
+      </StackPanel>
+      <c:SlideList x:Name="Makers" Style="{StaticResource SlideList.Segments}" HorizontalAlignment="Left" SelectionChanged="OnMaker" />
+    </DockPanel>
+    <ScrollViewer Style="{StaticResource Scroll}">
+      <StackPanel Margin="36,0,36,20">
+        <TextBlock x:Name="Yours" Style="{StaticResource Text.Muted}" Margin="0,0,0,14" />
+        <Grid x:Name="Columns">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition Width="40" />
+            <ColumnDefinition />
+          </Grid.ColumnDefinitions>
+          <StackPanel x:Name="CardTips" />
+          <StackPanel x:Name="ProcessorTips" Grid.Column="2" />
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

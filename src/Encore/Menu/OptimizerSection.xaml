@@ -1,0 +1,44 @@
+<UserControl x:Class="Encore.Menu.OptimizerSection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Encore.Controls">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition />
+      <ColumnDefinition />
+    </Grid.ColumnDefinitions>
+    <DockPanel>
+      <StackPanel DockPanel.Dock="Top" Margin="36,0,36,8">
+        <TextBlock x:Name="Headline" Style="{StaticResource Text.Title}" />
+        <TextBlock x:Name="Note" Style="{StaticResource Text.Muted}" Margin="0,5,0,14" />
+        <StackPanel Orientation="Horizontal">
+          <Button x:Name="Run" Style="{StaticResource Button.Primary}" Click="OnRun" />
+          <Button x:Name="UndoAll" Margin="8,0,0,0" Content="Undo everything" Click="OnUndoAll" />
+        </StackPanel>
+      </StackPanel>
+      <ScrollViewer Style="{StaticResource Scroll}">
+        <StackPanel x:Name="Rows" Margin="36,0,36,24" />
+      </ScrollViewer>
+    </DockPanel>
+    <Border Grid.Column="1" BorderThickness="1,0,0,0" BorderBrush="{DynamicResource Brush.Line}">
+      <ScrollViewer Style="{StaticResource Scroll}">
+        <StackPanel Margin="36,0,36,24">
+          <TextBlock x:Name="ProcessorName" Style="{StaticResource Text.Section}" FontSize="17" />
+          <TextBlock x:Name="ProcessorAbout" Style="{StaticResource Text.Small}" Margin="0,3,0,0" />
+          <StackPanel x:Name="ProcessorTips" />
+          <TextBlock x:Name="CardName" Style="{StaticResource Text.Section}" FontSize="17" Margin="0,22,0,0" />
+          <TextBlock x:Name="CardAbout" Style="{StaticResource Text.Small}" Margin="0,3,0,0" />
+          <StackPanel x:Name="CardTips" />
+          <DockPanel Margin="0,28,0,0">
+            <Button x:Name="Test" DockPanel.Dock="Right" Click="OnTest" VerticalAlignment="Top" />
+            <TextBlock Text="FPS test" Style="{StaticResource Text.Section}" VerticalAlignment="Center" />
+          </DockPanel>
+          <TextBlock x:Name="TestNote" Style="{StaticResource Text.Muted}" Margin="0,6,0,6" />
+          <StackPanel x:Name="Results" />
+          <TextBlock Text="Worth changing yourself" Style="{StaticResource Text.Section}" Margin="0,28,0,6" />
+          <StackPanel x:Name="Findings" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</UserControl>

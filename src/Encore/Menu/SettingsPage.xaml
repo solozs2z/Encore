@@ -1,0 +1,47 @@
+<UserControl x:Class="Encore.Menu.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Encore.Controls">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition />
+      <ColumnDefinition />
+    </Grid.ColumnDefinitions>
+    <ScrollViewer Style="{StaticResource Scroll}">
+      <StackPanel Margin="36,4,36,28">
+        <TextBlock Text="Windows" Style="{StaticResource Text.Title}" Margin="0,0,0,8" />
+        <c:SettingRow Header="Start with Windows" Hint="Encore waits quietly in the tray after you sign in"><ToggleButton x:Name="Startup" Click="OnStartup" /></c:SettingRow>
+        <c:SettingRow Header="Show in the Start menu" Hint="Open Encore like any other app"><ToggleButton x:Name="StartMenu" Click="OnStartMenu" /></c:SettingRow>
+        <TextBlock Text="Sound" Style="{StaticResource Text.Title}" Margin="0,36,0,8" />
+        <StackPanel DataContext="{Binding Sound}">
+          <c:SettingRow Header="Click sounds" Hint="Buttons, switches and pages make a short sound"><ToggleButton IsChecked="{Binding Enabled}" /></c:SettingRow>
+          <c:SettingRow Header="Volume"><c:ValueSlider x:Name="Loudness" From="0.1" To="1" Step="0.1" Format="P0" Value="{Binding Volume}" /></c:SettingRow>
+        </StackPanel>
+        <TextBlock Text="Motion" Style="{StaticResource Text.Title}" Margin="0,36,0,8" />
+        <StackPanel DataContext="{Binding Look}">
+          <c:SettingRow Header="Reduce motion" Hint="Pages and switches change at once"><ToggleButton IsChecked="{Binding ReduceMotion}" /></c:SettingRow>
+        </StackPanel>
+        <StackPanel x:Name="OnDiscord" DataContext="{Binding Discord}">
+          <TextBlock Text="Discord" Style="{StaticResource Text.Title}" Margin="0,36,0,8" />
+          <c:SettingRow Header="Show Encore on your profile" Hint="Everyone who sees your profile also gets a download button"><ToggleButton IsChecked="{Binding Enabled}" /></c:SettingRow>
+          <c:SettingRow Header="Show which game you play" Hint="Turn this off to only say that you're in a game"><ToggleButton IsChecked="{Binding ShowGame}" /></c:SettingRow>
+        </StackPanel>
+        <TextBlock Text="About" Style="{StaticResource Text.Title}" Margin="0,36,0,8" />
+        <TextBlock x:Name="About" Style="{StaticResource Text.Muted}" />
+        <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+          <Button Content="Open data folder" Click="OnData" />
+          <Button Margin="8,0,0,0" Content="GitHub" Click="OnGitHub" />
+          <Button Margin="8,0,0,0" Style="{StaticResource Button.Quiet}" Content="Quit Encore" Click="OnQuit" />
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Column="1" BorderThickness="1,0,0,0" BorderBrush="{DynamicResource Brush.Line}">
+      <ScrollViewer Style="{StaticResource Scroll}">
+        <StackPanel Margin="36,4,36,28">
+          <TextBlock x:Name="NewsTitle" Style="{StaticResource Text.Title}" Margin="0,0,0,10" />
+          <StackPanel x:Name="NewsRows" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</UserControl>

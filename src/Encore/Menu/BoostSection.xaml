@@ -1,0 +1,43 @@
+<UserControl x:Class="Encore.Menu.BoostSection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Encore.Controls">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition />
+      <ColumnDefinition />
+    </Grid.ColumnDefinitions>
+    <ScrollViewer Style="{StaticResource Scroll}">
+      <StackPanel Margin="36,0,36,24">
+        <DockPanel>
+          <ToggleButton DockPanel.Dock="Right" VerticalAlignment="Center" IsChecked="{Binding Enabled}" />
+          <TextBlock Text="Boost while you play" Style="{StaticResource Text.Title}" />
+        </DockPanel>
+        <TextBlock Style="{StaticResource Text.Muted}" Margin="0,5,0,10" Text="Turns on by itself in every game and puts everything back when you close it. Pick the apps to hold back in Apps." />
+        <TextBlock x:Name="Now" Style="{StaticResource Text.Section}" Margin="0,0,0,8" />
+        <c:SettingRow Header="Hold back harder" Hint="Picked apps only run when the processor has time to spare, so they can feel slow. Voice and streaming apps are left out."><ToggleButton IsChecked="{Binding Strong}" /></c:SettingRow>
+        <c:SettingRow Header="High performance power plan" Hint="Only if Windows is on Balanced or Power saver"><ToggleButton IsChecked="{Binding HighPerformance}" /></c:SettingRow>
+        <TextBlock Text="How much Encore uses" Style="{StaticResource Text.Section}" Margin="0,30,0,10" />
+        <c:SlideList x:Name="Own" Style="{StaticResource SlideList.Segments}" HorizontalAlignment="Left" SelectionChanged="OnOwn" />
+        <TextBlock x:Name="OwnNote" Style="{StaticResource Text.Muted}" Margin="0,10,0,0" />
+        <TextBlock x:Name="OwnNow" Style="{StaticResource Text.Small}" TextWrapping="Wrap" Margin="0,8,0,0" />
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Column="1" BorderThickness="1,0,0,0" BorderBrush="{DynamicResource Brush.Line}">
+      <ScrollViewer Style="{StaticResource Scroll}">
+        <StackPanel Margin="36,0,36,24">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Content="Add a game" Click="OnAdd" />
+            <TextBlock Text="Your games" Style="{StaticResource Text.Title}" />
+          </DockPanel>
+          <TextBlock Style="{StaticResource Text.Muted}" Margin="0,5,0,6" Text="Turn a game off if you don't want the boost there. Encore never touches the games themselves." />
+          <StackPanel x:Name="Games" />
+          <Button x:Name="More" Style="{StaticResource Button.Quiet}" Padding="0" HorizontalAlignment="Left" Margin="0,8,0,0" Click="OnMore" />
+          <TextBlock Text="NVIDIA" Margin="0,30,0,0" Style="{StaticResource Text.Title}" />
+          <TextBlock x:Name="NvidiaNote" Style="{StaticResource Text.Muted}" Margin="0,5,0,10" />
+          <StackPanel x:Name="NvidiaRows" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</UserControl>

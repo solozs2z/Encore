@@ -1,0 +1,49 @@
+<UserControl x:Class="Encore.Menu.SharePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Encore.Controls"
+             xmlns:m="clr-namespace:Encore.Menu">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="0.8*" />
+      <ColumnDefinition />
+    </Grid.ColumnDefinitions>
+    <ScrollViewer Style="{StaticResource Scroll}">
+      <StackPanel Margin="36,4,36,28">
+        <TextBlock Text="Share your setup" Style="{StaticResource Text.Title}" />
+        <TextBlock x:Name="OwnNote" Style="{StaticResource Text.Muted}" Margin="0,6,0,16" />
+        <StackPanel x:Name="Own">
+          <TextBox x:Name="Code" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" Height="Auto" MinHeight="64" MaxHeight="230" Padding="10,12" FontFamily="Consolas" VerticalContentAlignment="Top" />
+          <Button x:Name="Copy" Style="{StaticResource Button.Primary}" Content="Copy code" HorizontalAlignment="Left" Margin="0,14,0,0" Click="OnCopy" />
+        </StackPanel>
+        <TextBlock Text="What's in the code" Style="{StaticResource Text.Section}" Margin="0,34,0,6" />
+        <TextBlock Style="{StaticResource Text.Muted}" Text="Only which switches you turned on in Encore. It has nothing about you, your PC, your games or your apps." />
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Column="1" BorderThickness="1,0,0,0" BorderBrush="{DynamicResource Brush.Line}">
+      <DockPanel Margin="36,4,0,0">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,36,10">
+          <TextBlock Text="Use someone's code" Style="{StaticResource Text.Title}" />
+          <TextBlock x:Name="Note" Style="{StaticResource Text.Muted}" Margin="0,6,0,16" />
+          <TextBox x:Name="Given" Tag="Paste a code that starts with ENCORE-" MaxLength="20000" TextChanged="OnGiven" />
+          <Button x:Name="TurnOn" Style="{StaticResource Button.Primary}" HorizontalAlignment="Left" Margin="0,14,0,0" Click="OnTurnOn" />
+        </StackPanel>
+        <ItemsControl x:Name="Rows" Margin="-10,0,0,0" Focusable="False" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel">
+          <ItemsControl.Template>
+            <ControlTemplate TargetType="ItemsControl">
+              <ScrollViewer Style="{StaticResource Scroll}" CanContentScroll="True">
+                <ItemsPresenter Margin="10,0,36,24" />
+              </ScrollViewer>
+            </ControlTemplate>
+          </ItemsControl.Template>
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><c:RowPanel /></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate><m:ToolRow /></DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </DockPanel>
+    </Border>
+  </Grid>
+</UserControl>

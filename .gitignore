@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+artifacts/
+*.user
+*.suo
+*.log
+backup/
+release/
+* - Copy*
+.claude/
+.env
