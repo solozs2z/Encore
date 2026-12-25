@@ -2,6 +2,8 @@
 
 A free optimizer for Windows 11, made by [solozs2z](https://github.com/solozs2z).
 
+**[See the website](https://solozs2z.github.io/Encore/)** or **[download the newest version](https://github.com/solozs2z/Encore/releases/latest)**.
+
 ![The home page, with a score and a button that fixes everything](docs/home.png)
 
 Encore has more than 1,000 tools for games and everyday use. Each one says if it's safe and how much it can help, and every switch can be undone.

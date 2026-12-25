@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-look="encore">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encore, a free PC optimizer</title>
+<meta name="description" content="A free optimizer for Windows 11 with more than 1,000 tools for games and everyday use. Each one says if it's safe, and every switch can be undone.">
+<meta property="og:title" content="Encore, a free PC optimizer">
+<meta property="og:description" content="More than 1,000 tools for games and everyday use. Each one says if it's safe, and every switch can be undone.">
+<meta property="og:image" content="https://solozs2z.github.io/Encore/home.png">
+<meta property="og:url" content="https://solozs2z.github.io/Encore/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="site/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site/style.css">
+<script>if ([0, 11].includes(new Date().getMonth())) document.documentElement.dataset.look = 'winter'</script>
+</head>
+<body>
+<header class="band">
+  <a class="brand" href="#top" aria-label="Encore"><svg viewBox="0 0 16 18" aria-hidden="true"><rect width="16" height="4.7" rx="2.35"/><rect y="6.65" width="9.6" height="4.7" rx="2.35"/><rect y="13.3" width="16" height="4.7" rx="2.35"/><circle cx="13.65" cy="9" r="2.35"/></svg>Encore</a>
+  <nav><a class="wide" href="#switches">Switches</a><a class="wide" href="#undo">Undo</a><a class="wide" href="#expect">What to expect</a><a href="https://github.com/solozs2z/Encore">GitHub</a></nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="intro">
+    <h1>The PC optimizer with an undo</h1>
+    <div>
+      <p>Encore has more than 1,000 tools for games and everyday use. Each one says if it's safe and how much it can help, and every switch can be put back.</p>
+      <p class="actions"><a class="button" href="https://github.com/solozs2z/Encore/releases/download/v2.1.0/Encore-2.1.0.zip">Download Encore 2.1.0</a><span>Free, for 64-bit Windows 11. 71 MB zip.</span></p>
+    </div>
+  </div>
+  <img id="picture" src="site/encore.webp" width="2016" height="1296" alt="Encore's home page. It scores the PC, shows how busy it is and offers to turn on everything it recommends.">
+  <div class="themes" role="group" aria-label="Themes">
+    <p>Six themes come with it. Try one on this page.</p>
+    <div id="looks">
+      <button data-id="encore" style="--a:#15181f;--b:#ff6b4a">Encore</button>
+      <button data-id="winter" style="--a:#0f1c2f;--b:#9edcff">Winter</button>
+      <button data-id="heroic" style="--a:#1c1114;--b:#f5b83d">Heroic</button>
+      <button data-id="slurp" style="--a:#0a1c20;--b:#3fe0c5">Slurp</button>
+      <button data-id="blossom" style="--a:#21151e;--b:#ff9dbb">Blossom</button>
+      <button data-id="daylight" style="--a:#f3f0e9;--b:#d0432a">Daylight</button>
+    </div>
+  </div>
+</section>
+
+<section class="band raised" id="switches">
+  <div class="split">
+    <div>
+      <h2>Pick switches here, use them in Encore</h2>
+      <p class="lead">These are eight of Encore's real switches, with the labels you see in the app. Flip some and send the code to a friend, or paste it into the Share page yourself. Nothing on this page changes your PC.</p>
+      <div class="code">
+        <p id="count">4 switches in this code</p>
+        <output id="code">ENCORE-</output>
+        <button class="button" id="copy">Copy code</button>
+      </div>
+      <p class="small">A code only holds which switches are on. It has nothing about you, your PC, your games or your apps. Encore shows every switch before it changes anything.</p>
+    </div>
+    <ul id="rows">
+      <li><div><h3 id="s1">Boost while you play</h3><p class="tags"><b>Safe</b><i data-gain="2">Medium boost</i></p><p>Holds back busy apps and uses the High performance power plan, only while a game is open</p></div><button role="switch" aria-checked="true" aria-labelledby="s1" data-key="boost"></button></li>
+      <li><div><h3 id="s2">No background recording</h3><p class="tags"><b>Safe</b><i data-gain="2">Medium boost</i></p><p>Stops Windows from recording every game all the time</p></div><button role="switch" aria-checked="true" aria-labelledby="s2" data-key="recording"></button></li>
+      <li><div><h3 id="s3">Faster windowed games</h3><p class="tags"><b>Safe</b><i data-gain="2">Medium boost</i></p><p>Shows windowed and borderless games with less delay</p></div><button role="switch" aria-checked="true" aria-labelledby="s3" data-key="windowed"></button></li>
+      <li><div><h3 id="s4">Windows Game Mode</h3><p class="tags"><b>Safe</b><i data-gain="1">Low boost</i></p><p>Keeps Windows from installing updates and doing other work while you play</p></div><button role="switch" aria-checked="true" aria-labelledby="s4" data-key="gamemode"></button></li>
+      <li><div><h3 id="s5">No update sharing</h3><p class="tags"><b>Safe</b><i data-gain="2">Medium boost</i></p><p>Windows no longer uses your internet to send updates to other PCs</p></div><button role="switch" aria-checked="false" aria-labelledby="s5" data-key="machine-uploads"></button></li>
+      <li><div><h3 id="s6">No keyboard language shortcut</h3><p class="tags"><b>Safe</b><i data-gain="2">Medium boost</i></p><p>Alt+Shift and Ctrl+Shift no longer switch your keyboard while you play</p></div><button role="switch" aria-checked="false" aria-labelledby="s6" data-key="windows-language"></button></li>
+      <li><div><h3 id="s7">No mouse acceleration</h3><p class="tags"><b>Safe</b><i data-gain="2">Medium boost</i></p><p>Your aim moves the same distance however fast you move the mouse. It feels different at first.</p></div><button role="switch" aria-checked="false" aria-labelledby="s7" data-key="mouse"></button></li>
+      <li><div><h3 id="s8">Graphics card scheduling</h3><p class="tags"><b class="risky">Not safe</b><i data-gain="1">Low boost</i></p><p>Lets the graphics card plan its own work, which DLSS frame generation needs. Turn it off again if games stutter.</p></div><button role="switch" aria-checked="false" aria-labelledby="s8" data-key="scheduling"></button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="undo">
+  <h2>Encore writes down the old value first</h2>
+  <ol class="steps">
+    <li><strong>Off</strong><h3>Before</h3><p>Say Windows Game Mode is off on your PC. Encore writes that down before it touches the setting.</p></li>
+    <li><strong>On</strong><h3>You flip the switch</h3><p>Encore changes the setting and checks that it worked.</p></li>
+    <li><strong>Off</strong><h3>You undo it</h3><p>The old value comes back, even weeks later. If you changed the setting yourself in the meantime, Encore leaves it alone.</p></li>
+  </ol>
+  <p class="small">Removing apps, cleaning files and repairs can't be undone. Encore asks before it removes an app.</p>
+</section>
+
+<section class="band raised" id="expect">
+  <div class="split">
+    <div>
+      <h2>Few tools raise your FPS, and Encore says which</h2>
+      <p class="lead">These are the 1,200 tools Encore offers on our test PC. The ones without a boost make Windows quieter, tidier or more private, or open and test something.</p>
+      <p class="small">What you see depends on your parts and apps. 45 of these are marked Not safe: they're real, but they can break something you use.</p>
+    </div>
+    <dl class="bars">
+      <div><dt>High boost</dt><dd style="--w:.33%">4</dd></div>
+      <div><dt>Medium boost</dt><dd style="--w:1.92%">23</dd></div>
+      <div><dt>Low boost</dt><dd style="--w:20.42%">245</dd></div>
+      <div class="rest"><dt>No boost</dt><dd style="--w:77.33%">928</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="never">
+  <h2>Your games, security and data</h2>
+  <div class="facts">
+    <div><h3>Games</h3><p>It never injects into a game, reads its memory or edits its files.</p></div>
+    <div><h3>Windows security</h3><p>No tool turns off your antivirus, firewall or other protection.</p></div>
+    <div><h3>Data</h3><p>No account, no ads and no analytics. Settings stay on your PC.</p></div>
+    <div><h3>Your Discord profile</h3><p>While Discord is open, your profile shows which game you play and a link to Encore. You can turn that off in Settings.</p></div>
+  </div>
+</section>
+</main>
+
+<section class="band last">
+  <h2>Get Encore 2.1.0</h2>
+  <div>
+    <p>Unpack the zip into a folder that you want to keep and open Encore.exe. You don't have to install anything else.</p>
+    <p>Encore isn't signed, so Windows may ask if you trust it. Only download it from here or from its GitHub page.</p>
+    <p class="actions"><a class="button" href="https://github.com/solozs2z/Encore/releases/download/v2.1.0/Encore-2.1.0.zip">Download the zip</a><a href="https://github.com/solozs2z/Encore/releases">All versions</a></p>
+  </div>
+</section>
+
+<footer class="band">
+  <p>Copyright © 2026 solozs2z. Free to use for anything that isn't commercial. You can't copy, change or sell it. <a href="https://github.com/solozs2z/Encore/blob/main/LICENSE.md">License</a> <a href="https://github.com/solozs2z/Encore/blob/main/THIRD-PARTY-NOTICES.md">Third-party notices</a></p>
+  <p>Encore isn't made or endorsed by Microsoft, NVIDIA, AMD, Intel, Discord or any game studio.</p>
+</footer>
+<script src="site/page.js"></script>
+</body>
+</html>
